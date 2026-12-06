@@ -52,38 +52,38 @@ BookNav.css = `
   gap: 0.2rem;
   padding: 0.9rem 1.1rem;
   border: 1px solid var(--lightgray);
-  border-radius: 10px;
-  background: var(--light);
+  border-radius: 12px;
+  background: var(--card-bg, var(--light));
   text-decoration: none !important;
-  transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
   min-width: 0;
 }
 .book-nav-card:hover {
-  border-color: var(--secondary);
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
-  transform: translateY(-1px);
+  border-color: var(--accent, var(--secondary));
+  background: var(--highlight);
 }
 .book-nav-card.next { text-align: right; align-items: flex-end; }
 .book-nav-dir {
-  font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  font-family: var(--codeFont);
+  font-size: 0.8rem;
   color: var(--gray);
 }
 .book-nav-title {
   font-family: var(--headerFont);
   font-weight: 600;
-  color: var(--secondary);
-  font-size: 1.02rem;
+  color: var(--dark);
+  font-size: 1.05rem;
 }
 .book-nav-num {
+  font-family: var(--codeFont);
   color: var(--gray);
+  font-size: 0.9em;
   font-weight: 500;
-  margin-right: 0.45em;
+  margin-right: 0.5em;
 }
 .book-nav-ctx {
-  font-size: 0.8rem;
+  font-family: var(--codeFont);
+  font-size: 0.75rem;
   color: var(--gray);
   overflow: hidden;
   text-overflow: ellipsis;
@@ -97,3 +97,4 @@ BookNav.css = `
 `
 
 export default (() => BookNav) satisfies QuartzComponentConstructor
+
