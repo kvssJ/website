@@ -65,6 +65,9 @@ export default ((opts?: Options) => {
 
   ChapterIndex.css = `
 .chapter-index-heading {
+  font-family: var(--codeFont);
+  font-size: 1.55rem;
+  font-weight: 600;
   margin-top: 2.5rem;
   margin-bottom: 1rem;
 }
@@ -75,14 +78,12 @@ export default ((opts?: Options) => {
 }
 .chapter-card {
   border: 1px solid var(--lightgray);
-  border-radius: 10px;
-  background: var(--light);
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  border-radius: 12px;
+  background: var(--card-bg, var(--light));
+  transition: border-color 0.2s ease;
 }
-.chapter-card:hover, .chapter-card[open] {
-  border-color: color-mix(in srgb, var(--secondary) 45%, var(--lightgray));
-}
-.chapter-card[open] { box-shadow: 0 4px 16px rgba(0,0,0,0.05); }
+.chapter-card:hover { border-color: var(--gray); }
+.chapter-card[open] { border-color: var(--accent, var(--secondary)); }
 .chapter-card > summary {
   list-style: none;
   display: flex;
@@ -99,11 +100,16 @@ export default ((opts?: Options) => {
   place-items: center;
   width: 2.2rem;
   height: 2.2rem;
-  border-radius: 8px;
-  background: var(--highlight);
-  color: var(--secondary);
-  font-family: var(--headerFont);
-  font-weight: 700;
+  border-radius: 6px;
+  background: var(--lightgray);
+  color: var(--dark);
+  font-family: var(--codeFont);
+  font-weight: 600;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+.chapter-card[open] .chapter-num {
+  background: var(--accent, var(--secondary));
+  color: var(--on-accent, #000);
 }
 .chapter-title {
   flex: 1;
@@ -118,8 +124,14 @@ export default ((opts?: Options) => {
   color: var(--dark);
   background: none !important;
 }
-.chapter-title a:hover { color: var(--secondary); }
-.chapter-count { font-size: 0.82rem; color: var(--gray); }
+.chapter-title a:hover {
+  color: var(--dark);
+  text-decoration: underline;
+  text-decoration-color: var(--accent, var(--secondary));
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+.chapter-count { font-family: var(--codeFont); font-size: 0.75rem; color: var(--gray); }
 .chapter-chevron {
   width: 0.55rem;
   height: 0.55rem;
@@ -150,13 +162,15 @@ export default ((opts?: Options) => {
   background: none !important;
   font-weight: 400;
 }
-.toc-link:hover { background: var(--highlight) !important; color: var(--secondary) !important; }
+.toc-link:hover { background: var(--highlight) !important; color: var(--dark) !important; }
 .toc-num {
   flex: 0 0 auto;
-  min-width: 2.6rem;
+  min-width: 2.8rem;
   color: var(--gray);
+  font-family: var(--codeFont);
   font-variant-numeric: tabular-nums;
-  font-size: 0.92em;
+  font-size: 0.82em;
+  padding-top: 0.12em;
 }
 .toc-folder > .toc-link .toc-name { font-weight: 600; color: var(--dark); }
 .toc-list.depth-1, .toc-list.depth-2 {
@@ -169,11 +183,12 @@ export default ((opts?: Options) => {
 .folder-index {
   margin-top: 0.5rem;
   border: 1px solid var(--lightgray);
-  border-radius: 10px;
+  border-radius: 12px;
   padding: 1rem 1.4rem;
-  background: var(--light);
+  background: var(--card-bg, var(--light));
 }
 `
 
   return ChapterIndex
 }) satisfies QuartzComponentConstructor<Options | undefined>
+
