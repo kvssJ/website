@@ -22,33 +22,37 @@ const config: QuartzConfig = {
     theme: {
       fontOrigin: "googleFonts",
       cdnCaching: true,
+      // Same type system as the portfolio site: Space Grotesk for text,
+      // JetBrains Mono for code and for section/label text (see custom.scss).
       typography: {
-        header: "Lexend",
-        body: "Inter",
+        header: "Space Grotesk",
+        body: "Space Grotesk",
         code: "JetBrains Mono",
       },
+      // Neutral black / white with the portfolio's yellow (#ffef09) as the only accent.
+      // Light mode keeps links black (yellow underline) because yellow text on white is unreadable.
       colors: {
         lightMode: {
-          light: "#ffffff",
-          lightgray: "#e3e7ee",
-          gray: "#6b7483",
-          darkgray: "#2f3742",
-          dark: "#0f1723",
-          secondary: "#2457a6",
-          tertiary: "#3b7be0",
-          highlight: "rgba(36, 87, 166, 0.07)",
-          textHighlight: "#fff23688",
+          light: "#fafaf8",
+          lightgray: "#e2e2de",
+          gray: "#737373",
+          darkgray: "#2b2b2b",
+          dark: "#080808",
+          secondary: "#080808",
+          tertiary: "#7a6700",
+          highlight: "rgba(255, 239, 9, 0.22)",
+          textHighlight: "#ffef0966",
         },
         darkMode: {
-          light: "#13161b",
-          lightgray: "#2a3039",
-          gray: "#8f98a5",
-          darkgray: "#d3d8df",
-          dark: "#f1f4f8",
-          secondary: "#7eaaff",
-          tertiary: "#a9c6ff",
-          highlight: "rgba(126, 170, 255, 0.10)",
-          textHighlight: "#b3aa0288",
+          light: "#080808",
+          lightgray: "#2a2a2a",
+          gray: "#9a9a9a",
+          darkgray: "#d6d6d6",
+          dark: "#ffffff",
+          secondary: "#ffef09",
+          tertiary: "#ffe45c",
+          highlight: "rgba(255, 239, 9, 0.10)",
+          textHighlight: "#ffef0944",
         },
       },
     },
@@ -92,6 +96,11 @@ const config: QuartzConfig = {
       // Comment out CustomOgImages to speed up build time
       Plugin.CustomOgImages(),
     ],
+  },
+}
+
+export default config
+
   },
 }
 
