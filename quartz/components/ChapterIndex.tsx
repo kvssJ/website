@@ -191,4 +191,3 @@ export default ((opts?: Options) => {
 
   return ChapterIndex
 }) satisfies QuartzComponentConstructor<Options | undefined>
-
